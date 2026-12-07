@@ -8,16 +8,23 @@
     { "key": "baseUrl", "value": "http://localhost:3000" },
     { "key": "studentId", "value": "" },
     { "key": "teacherId", "value": "" },
-    { "key": "teacherEmail", "value": "teacher.postman@example.com" }
+    { "key": "teacherEmail", "value": "teacher.postman@example.com" },
+    { "key": "adminUsername", "value": "" },
+    { "key": "adminPassword", "value": "" }
   ],
   "item": [
+    {
+      "name": "Log in",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Login succeeds', () => pm.response.to.have.status(200));"] } }],
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"username\": \"{{adminUsername}}\",\n  \"password\": \"{{adminPassword}}\"\n}" }, "url": "{{baseUrl}}/api/auth/login" }
+    },
     {
       "name": "Teachers",
       "item": [
         {
           "name": "Create teacher",
           "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created with 201', () => pm.response.to.have.status(201));", "const teacher = pm.response.json();", "pm.expect(teacher).to.have.property('_id');", "pm.collectionVariables.set('teacherId', teacher._id);"] } }],
-          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman Teacher\",\n  \"email\": \"{{teacherEmail}}\",\n  \"subject\": \"Mathematics\",\n  \"department\": \"Science\"\n}" }, "url": "{{baseUrl}}/api/teachers" }
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman Teacher\",\n  \"email\": \"{{teacherEmail}}\"\n}" }, "url": "{{baseUrl}}/api/teachers" }
         },
         {
           "name": "List teachers (page 1, limit 5)",
@@ -25,9 +32,9 @@
           "request": { "method": "GET", "url": "{{baseUrl}}/api/teachers?page=1&limit=5" }
         },
         {
-          "name": "Filter teachers by subject",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Filter returns matching teacher', () => pm.response.to.have.status(200));", "const data = pm.response.json();", "pm.expect(data.teachers.length).to.be.above(0);", "pm.expect(data.teachers.every((teacher) => /mathematics/i.test(teacher.subject))).to.equal(true);"] } }],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/teachers?search=Mathematics&page=1&limit=10" }
+          "name": "Filter teachers by email",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Filter returns matching teacher', () => pm.response.to.have.status(200));", "const data = pm.response.json();", "pm.expect(data.teachers.length).to.be.above(0);", "pm.expect(data.teachers.every((teacher) => teacher.email === pm.collectionVariables.get('teacherEmail'))).to.equal(true);"] } }],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/teachers?search={{teacherEmail}}&page=1&limit=10" }
         },
         {
           "name": "Get teacher by ID",
@@ -36,8 +43,8 @@
         },
         {
           "name": "Update teacher",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Teacher updated', () => pm.response.to.have.status(200));", "pm.expect(pm.response.json().subject).to.equal('Physics');"] } }],
-          "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman Teacher Updated\",\n  \"email\": \"{{teacherEmail}}\",\n  \"subject\": \"Physics\",\n  \"department\": \"Science\"\n}" }, "url": "{{baseUrl}}/api/teachers/{{teacherId}}" }
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Teacher updated', () => pm.response.to.have.status(200));", "pm.expect(pm.response.json().name).to.equal('Postman Teacher Updated');"] } }],
+          "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman Teacher Updated\",\n  \"email\": \"{{teacherEmail}}\"\n}" }, "url": "{{baseUrl}}/api/teachers/{{teacherId}}" }
         },
         {
           "name": "Delete teacher",

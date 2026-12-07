@@ -8,7 +8,7 @@ async function listTeachers(req, res, next) {
     const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
     const limit = Math.min(100, Math.max(1, Number.parseInt(req.query.limit, 10) || 10));
     const search = String(req.query.search || '').trim();
-    const filter = search ? { $or: ['name', 'email', 'subject', 'department'].map((field) => ({ [field]: { $regex: escapeRegex(search), $options: 'i' } })) } : {};
+    const filter = search ? { $or: ['name', 'email'].map((field) => ({ [field]: { $regex: escapeRegex(search), $options: 'i' } })) } : {};
     const [teachers, total] = await Promise.all([
       Teacher.find(filter).sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit),
       Teacher.countDocuments(filter),

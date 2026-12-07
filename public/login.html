@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Sign in · Campus Directory</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/portal.css">
+  <script src="/login.js" defer></script>
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <a class="brand login-brand" href="/login"><span class="brand-mark">C</span><span>Campus<span class="brand-light">Directory</span></span></a>
+    <p class="eyebrow">CAMPUS PORTAL</p>
+    <h1>Welcome back</h1>
+    <p class="subtitle">Sign in to manage student and teacher records.</p>
+    <form id="loginForm">
+      <label class="field-label" for="usernameInput">Username</label>
+      <input class="field-input" id="usernameInput" name="username" autocomplete="username" required>
+      <label class="field-label" for="passwordInput">Password</label>
+      <input class="field-input" id="passwordInput" name="password" type="password" autocomplete="current-password" required>
+      <p class="form-error" id="loginError" role="alert"></p>
+      <button class="button button-primary login-submit" id="loginButton" type="submit">Sign in</button>
+    </form>
+  </main>
+</body>
+</html>

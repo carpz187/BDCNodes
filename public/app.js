@@ -82,6 +82,7 @@ function openDialog(student) {
 }
 
 document.querySelector('#addStudentButton').addEventListener('click', () => openDialog());
+document.querySelector('#logoutButton').addEventListener('click', signOut);
 document.querySelector('#closeDialogButton').addEventListener('click', () => dialog.close());
 document.querySelector('#cancelButton').addEventListener('click', () => dialog.close());
 searchInput.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { page = 1; loadStudents(); }, 220); });
@@ -115,4 +116,4 @@ form.addEventListener('submit', async (event) => {
   finally { saveButton.disabled = false; saveButton.textContent = id ? 'Save changes' : 'Save student'; }
 });
 
-loadStudents();
+requireLogin().then((authenticated) => { if (authenticated) loadStudents(); });

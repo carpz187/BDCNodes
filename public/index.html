@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#f6f7fb">
   <title>Student Directory</title>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/portal.css">
+  <script src="/auth.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -16,6 +18,7 @@
         <span>Student<span class="brand-light">Directory</span></span>
       </a>
       <nav class="main-nav" aria-label="Directory navigation"><a class="active" href="/">Students</a><a href="/teachers">Teachers</a></nav>
+      <button class="button button-secondary logout-button" id="logoutButton" type="button">Sign out</button>
       <span class="connection"><span class="connection-dot"></span> MongoDB connected</span>
     </header>
 

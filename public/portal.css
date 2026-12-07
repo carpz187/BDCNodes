@@ -1,0 +1,11 @@
+.logout-button{height:34px;padding:0 11px;font-size:11px;white-space:nowrap}
+.login-page{display:grid;place-items:center;padding:24px}
+.login-card{width:min(420px,100%);padding:34px;border:1px solid #e8eaf0;border-radius:16px;background:#fff;box-shadow:0 12px 36px #26304b0d}
+.login-brand{margin-bottom:34px}
+.login-card h1{margin:0;font:800 30px/1.2 Manrope,sans-serif;letter-spacing:-.9px}
+.login-card .subtitle{margin:9px 0 22px}
+.login-card .field-label{margin-top:15px}
+.login-card .field-input{height:43px}
+.login-submit{width:100%;margin-top:9px}
+.login-card .form-error{min-height:20px;margin-top:10px}
+@media(max-width:650px){.logout-button{height:31px;padding:0 8px;font-size:10px}.login-card{padding:26px 22px}}
