@@ -1,0 +1,65 @@
+{
+  "info": {
+    "name": "Campus Directory CRUD",
+    "description": "CRUD, pagination, and filtering checks for the student and teacher APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "studentId", "value": "" },
+    { "key": "teacherId", "value": "" },
+    { "key": "teacherEmail", "value": "teacher.postman@example.com" }
+  ],
+  "item": [
+    {
+      "name": "Teachers",
+      "item": [
+        {
+          "name": "Create teacher",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created with 201', () => pm.response.to.have.status(201));", "const teacher = pm.response.json();", "pm.expect(teacher).to.have.property('_id');", "pm.collectionVariables.set('teacherId', teacher._id);"] } }],
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman Teacher\",\n  \"email\": \"{{teacherEmail}}\",\n  \"subject\": \"Mathematics\",\n  \"department\": \"Science\"\n}" }, "url": "{{baseUrl}}/api/teachers" }
+        },
+        {
+          "name": "List teachers (page 1, limit 5)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Success with pagination metadata', () => pm.response.to.have.status(200));", "const data = pm.response.json();", "pm.expect(data).to.have.property('teachers');", "pm.expect(data.pagination).to.include({ page: 1, limit: 5 });"] } }],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/teachers?page=1&limit=5" }
+        },
+        {
+          "name": "Filter teachers by subject",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Filter returns matching teacher', () => pm.response.to.have.status(200));", "const data = pm.response.json();", "pm.expect(data.teachers.length).to.be.above(0);", "pm.expect(data.teachers.every((teacher) => /mathematics/i.test(teacher.subject))).to.equal(true);"] } }],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/teachers?search=Mathematics&page=1&limit=10" }
+        },
+        {
+          "name": "Get teacher by ID",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Teacher found', () => pm.response.to.have.status(200));", "pm.expect(pm.response.json()._id).to.equal(pm.collectionVariables.get('teacherId'));"] } }],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/teachers/{{teacherId}}" }
+        },
+        {
+          "name": "Update teacher",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Teacher updated', () => pm.response.to.have.status(200));", "pm.expect(pm.response.json().subject).to.equal('Physics');"] } }],
+          "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman Teacher Updated\",\n  \"email\": \"{{teacherEmail}}\",\n  \"subject\": \"Physics\",\n  \"department\": \"Science\"\n}" }, "url": "{{baseUrl}}/api/teachers/{{teacherId}}" }
+        },
+        {
+          "name": "Delete teacher",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Teacher deleted', () => pm.response.to.have.status(200));", "pm.expect(pm.response.json().message).to.equal('Teacher deleted.');"] } }],
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/teachers/{{teacherId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "List students (page 1, limit 5)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Success with pagination metadata', () => pm.response.to.have.status(200));", "const data = pm.response.json();", "pm.expect(data).to.have.property('students');", "pm.expect(data.pagination).to.include({ page: 1, limit: 5 });", "if (data.students.length) pm.collectionVariables.set('studentId', data.students[0]._id);"] } }],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/students?page=1&limit=5" }
+        },
+        {
+          "name": "Filter students by student ID",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('ID filter returns only the requested student', () => pm.response.to.have.status(200));", "const data = pm.response.json();", "const id = pm.collectionVariables.get('studentId');", "pm.expect(data.students.length).to.equal(1);", "pm.expect(data.students[0]._id).to.equal(id);"] } }],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/students?search={{studentId}}&page=1&limit=10" }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "mongodb-crud-starter",
+  "version": "1.0.0",
+  "description": "Beginner-friendly MongoDB and Express CRUD API starter",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "scripts": {
+    "start": "node --use-system-ca src/server.js",
+    "dev": "node --use-system-ca --watch src/server.js"
+  },
+  "keywords": [
+    "mongodb",
+    "express",
+    "mongoose",
+    "crud"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.12.2"
+  }
+}

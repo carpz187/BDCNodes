@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Teacher Directory</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/teachers.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Campus directory home"><span class="brand-mark">C</span><span>Campus<span class="brand-light">Directory</span></span></a>
+      <nav class="main-nav" aria-label="Directory navigation"><a href="/">Students</a><a class="active" href="/teachers">Teachers</a></nav>
+      <span class="connection"><span class="connection-dot"></span> MongoDB Atlas</span>
+    </header>
+    <section class="hero"><div><p class="eyebrow">CAMPUS PORTAL · RECORDS</p><h1>Teacher directory</h1><p class="subtitle">Manage teacher information in one place.</p></div><button class="button button-primary" id="addTeacherButton" type="button"><span aria-hidden="true">＋</span> Add teacher</button></section>
+    <section class="stat-card" aria-label="Teacher count"><div class="stat-icon" aria-hidden="true">♧</div><div><p class="stat-label">TOTAL TEACHERS</p><p class="stat-number" id="teacherCount">—</p></div><span class="stat-caption">in your directory</span></section>
+    <section class="directory-card" aria-labelledby="directoryHeading">
+      <div class="card-heading"><div><h2 id="directoryHeading">All teachers</h2><p>Browse and manage teacher records</p></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search teachers..." autocomplete="off"></label></div>
+      <div class="table-wrap"><table><thead><tr><th>TEACHER</th><th>EMAIL</th><th>SUBJECT</th><th>DEPARTMENT</th><th class="actions-heading">ACTIONS</th></tr></thead><tbody id="teacherRows"><tr><td class="empty-row" colspan="5">Loading teachers...</td></tr></tbody></table></div>
+      <div class="table-footer"><p id="tableFooter"></p><div class="pagination"><label for="pageSize">Rows</label><select id="pageSize" aria-label="Rows per page"><option>5</option><option selected>10</option><option>25</option></select><button class="row-action" id="previousPage" type="button">Previous</button><span id="pageStatus"></span><button class="row-action" id="nextPage" type="button">Next</button></div></div>
+    </section>
+    <footer>Teacher Directory <span>·</span> Records are saved to MongoDB Atlas</footer>
+  </main>
+  <dialog id="teacherDialog" class="student-dialog"><form id="teacherForm"><div class="dialog-heading"><div><p class="eyebrow">TEACHER RECORD</p><h2 id="dialogTitle">Add teacher</h2></div><button class="icon-button" id="closeDialogButton" type="button" aria-label="Close">×</button></div>
+    <input id="teacherId" type="hidden"><label class="field-label" for="nameInput">Full name</label><input class="field-input" id="nameInput" name="name" placeholder="e.g. Alex Santos" maxlength="100" required>
+    <label class="field-label" for="emailInput">Email address</label><input class="field-input" id="emailInput" name="email" type="email" placeholder="name@example.com" required>
+    <div class="field-grid"><div><label class="field-label" for="subjectInput">Subject</label><input class="field-input" id="subjectInput" name="subject" placeholder="e.g. Mathematics" maxlength="100" required></div><div><label class="field-label" for="departmentInput">Department</label><input class="field-input" id="departmentInput" name="department" placeholder="e.g. Science" maxlength="100" required></div></div>
+    <p class="form-error" id="formError" role="alert"></p><div class="dialog-actions"><button class="button button-secondary" id="cancelButton" type="button">Cancel</button><button class="button button-primary" id="saveButton" type="submit">Save teacher</button></div>
+  </form></dialog><div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

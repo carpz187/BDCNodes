@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Student Directory</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Student Directory home">
+        <span class="brand-mark">S</span>
+        <span>Student<span class="brand-light">Directory</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Directory navigation"><a class="active" href="/">Students</a><a href="/teachers">Teachers</a></nav>
+      <span class="connection"><span class="connection-dot"></span> MongoDB connected</span>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">CAMPUS PORTAL · RECORDS</p>
+        <h1>Student directory</h1>
+        <p class="subtitle">Manage student information in one place.</p>
+      </div>
+      <button class="button button-primary" id="addStudentButton" type="button"><span aria-hidden="true">＋</span> Add student</button>
+    </section>
+
+    <section class="stat-card" aria-label="Student count">
+      <div class="stat-icon" aria-hidden="true">♧</div>
+      <div><p class="stat-label">TOTAL STUDENTS</p><p class="stat-number" id="studentCount">—</p></div>
+      <span class="stat-caption">in your directory</span>
+    </section>
+
+    <section class="directory-card" aria-labelledby="directoryHeading">
+      <div class="card-heading">
+        <div><h2 id="directoryHeading">All students</h2><p>Browse and manage student records</p></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search by student ID" autocomplete="off"></label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>STUDENT</th><th>EMAIL</th><th>COURSE</th><th>YEAR LEVEL</th><th class="actions-heading">ACTIONS</th></tr></thead>
+          <tbody id="studentRows"><tr><td class="empty-row" colspan="5">Loading students…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-footer"><p id="tableFooter"></p><div class="pagination"><label for="pageSize">Rows</label><select id="pageSize" aria-label="Rows per page"><option>5</option><option selected>10</option><option>25</option></select><button class="row-action" id="previousPage" type="button">Previous</button><span id="pageStatus"></span><button class="row-action" id="nextPage" type="button">Next</button></div></div>
+    </section>
+    <footer>Student Directory <span>·</span> Records are saved to your MongoDB database</footer>
+  </main>
+
+  <dialog id="studentDialog" class="student-dialog">
+    <form id="studentForm">
+      <div class="dialog-heading"><div><p class="eyebrow">STUDENT RECORD</p><h2 id="dialogTitle">Add student</h2></div><button class="icon-button" id="closeDialogButton" type="button" aria-label="Close">×</button></div>
+      <input id="studentId" type="hidden">
+      <label class="field-label" for="nameInput">Full name</label>
+      <input class="field-input" id="nameInput" name="name" placeholder="e.g. Mark Garcia" maxlength="100" required>
+      <label class="field-label" for="emailInput">Email address</label>
+      <input class="field-input" id="emailInput" name="email" type="email" placeholder="name@example.com" required>
+      <div class="field-grid">
+        <div><label class="field-label" for="courseInput">Course</label><input class="field-input" id="courseInput" name="course" placeholder="e.g. BSIT" required></div>
+        <div><label class="field-label" for="yearInput">Year level</label><select class="field-input" id="yearInput" name="yearLevel" required><option value="">Select year</option><option value="1">1st Year</option><option value="2">2nd Year</option><option value="3">3rd Year</option><option value="4">4th Year</option><option value="5">5th Year</option><option value="6">6th Year</option></select></div>
+      </div>
+      <p class="form-error" id="formError" role="alert"></p>
+      <div class="dialog-actions"><button class="button button-secondary" id="cancelButton" type="button">Cancel</button><button class="button button-primary" id="saveButton" type="submit">Save student</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
