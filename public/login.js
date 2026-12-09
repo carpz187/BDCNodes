@@ -26,6 +26,6 @@ form.addEventListener('submit', async (event) => {
     errorBox.textContent = error.message;
   } finally {
     button.disabled = false;
-    button.textContent = 'Sign in';
+    button.textContent = "Let's sign in";
   }
 });
